@@ -47,7 +47,7 @@ def add_args(cls, parser):
     parser.add_argument("--netuid", type=int, help="Subnet netuid", default=1)
 
     # Neuron type
-    parser.add_argument("--neuron_type", type=str, help="Neuron type", default="validator")
+    parser.add_argument("--neuron_type", type=str, help="Neuron type", default="miner")
 
     parser.add_argument(
         "--neuron.epoch_length",
@@ -70,7 +70,7 @@ def add_args(cls, parser):
         default=False,
     )
     # Neuron type
-    neuron_type = "validator" if "miner" not in cls.__name__.lower() else "miner"
+    neuron_type = "miner"
 
     if neuron_type == "validator":
         parser.add_argument(

@@ -27,8 +27,7 @@ class Miner(BaseMinerNeuron):
         self.total_request_in_interval = 0
         bt.logging.info(f"\033[1;32m🧠 Miner info: {self.miner_info}\033[0m")
         self.openai_client = openai.AsyncOpenAI(
-            base_url=self.config.miner.llm_client.base_url,
-            api_key=self.config.miner.llm_client.key,
+            api_key=os.getenv("OPENAI_API_KEY"),
         )
 
     async def forward(self, synapse: LogicSynapse) -> LogicSynapse:
@@ -43,7 +42,7 @@ class Miner(BaseMinerNeuron):
             synapse = await solve(
                 synapse=synapse,
                 openai_client=self.openai_client,
-                model=self.config.miner.llm_client.model,
+                model="gpt-4.1",
             )
             self.total_request_in_interval += 1
             
